@@ -16,7 +16,7 @@ It needs Python 3.9 or later and nothing else. Install it as a Claude Code plugi
 $ python ask.py new ask/first --title "Try askwright"
 {
   "ok": true,
-  "path": "/home/me/proj/ask/first/questions.json",
+  "path": "/work/proj/ask/first/questions.json",
   "next": "add questions (references/schema.md), then lint"
 }
 $ echo $?
@@ -32,7 +32,7 @@ $ echo $?
 0
 ```
 
-Every other page shows the JSON indented, with the scratch folder as `/home/me/proj` and times, PIDs and ports masked (`<time>`, `<pid>`, `<port>`). The outputs come from the askwright 0.1.1 release zip, run on Linux (Ubuntu under WSL, Python 3.14.4). The same run on Windows with Python 3.14.6 and 3.9.25 printed the same, except that relative paths in error messages use backslashes there (`ask\\first` inside the JSON string).
+Every other page shows the JSON indented, with the scratch folder as `/work/proj` and times, PIDs and ports masked (`<time>`, `<pid>`, `<port>`). The outputs come from the askwright 0.1.1 release zip, run on Linux (Ubuntu under WSL, Python 3.14.4). The same run on Windows with Python 3.14.6 and 3.9.25 printed the same, except that relative paths in error messages use backslashes there (`ask\\first` inside the JSON string).
 
 ## The pages
 

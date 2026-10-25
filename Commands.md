@@ -42,7 +42,7 @@ ask.py stop <set>
 $ python ask.py new ask/first --title "Try askwright"
 {
   "ok": true,
-  "path": "/home/me/proj/ask/first/questions.json",
+  "path": "/work/proj/ask/first/questions.json",
   "next": "add questions (references/schema.md), then lint"
 }
 $ echo $?
@@ -82,7 +82,7 @@ $ python ask.py serve ask/first --detach
   "url": "http://127.0.0.1:<port>/",
   "pid": <pid>,
   "port": <port>,
-  "set_dir": "/home/me/proj/ask/first",
+  "set_dir": "/work/proj/ask/first",
   "started": "<time>",
   "ok": true,
   "detached": true
@@ -99,7 +99,7 @@ $ python ask.py serve ask/first --detach
   "url": "http://127.0.0.1:<port>/",
   "pid": <pid>,
   "port": <port>,
-  "set_dir": "/home/me/proj/ask/first",
+  "set_dir": "/work/proj/ask/first",
   "started": "<time>",
   "alive": true,
   "ok": true,
@@ -120,7 +120,7 @@ $ python ask.py serve ask/takes --detach --no-probe
     {
       "rule": "media-root",
       "q": null,
-      "msg": "media root /home/me/proj/ask/renders is not a folder"
+      "msg": "media root /work/proj/ask/renders is not a folder"
     },
     {
       "rule": "media-missing",
@@ -153,7 +153,7 @@ $ python ask.py status ask/first
     "url": "http://127.0.0.1:<port>/",
     "pid": <pid>,
     "port": <port>,
-    "set_dir": "/home/me/proj/ask/first",
+    "set_dir": "/work/proj/ask/first",
     "started": "<time>",
     "alive": true
   },
@@ -195,7 +195,7 @@ $ python ask.py status ask/first --wait-done --timeout 1 --interval 0.2
     "url": "http://127.0.0.1:<port>/",
     "pid": <pid>,
     "port": <port>,
-    "set_dir": "/home/me/proj/ask/first",
+    "set_dir": "/work/proj/ask/first",
     "started": "<time>",
     "alive": true
   },

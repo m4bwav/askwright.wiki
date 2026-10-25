@@ -137,7 +137,7 @@ $ python ask.py read ask/takes
       "guess_revealed_before_pick": true,
       "note": "keep the shaft thin",
       "attachments": [
-        "/home/me/proj/ask/takes/attachments/arrow-1.png"
+        "/work/proj/ask/takes/attachments/arrow-1.png"
       ],
       "timecodes": [
         {

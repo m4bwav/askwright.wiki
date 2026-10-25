@@ -66,7 +66,7 @@ $ python ask.py status ask/first
     "url": "http://127.0.0.1:<port>/",
     "pid": <pid>,
     "port": <port>,
-    "set_dir": "/home/me/proj/ask/first",
+    "set_dir": "/work/proj/ask/first",
     "started": "<time>",
     "alive": true
   },

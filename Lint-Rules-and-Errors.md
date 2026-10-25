@@ -11,7 +11,7 @@ set-title: the set needs a title
 no-questions: the set has no open questions
 ```
 
-`no-questions` ends the lint, so the bad media root was not reported in that run. With questions present, a missing root is the error `media-root` with the message "media root /home/me/proj/ask/renders is not a folder" ([Commands](Commands#serve) shows it in full).
+`no-questions` ends the lint, so the bad media root was not reported in that run. With questions present, a missing root is the error `media-root` with the message "media root /work/proj/ask/renders is not a folder" ([Commands](Commands#serve) shows it in full).
 
 Two warnings look at the set as a whole. From a set of 13 copies of one question:
 
