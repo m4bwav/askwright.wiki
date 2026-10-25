@@ -1,0 +1,1 @@
+This wiki describes askwright 0.1.1 and was last updated on 2026-10-24. The skill is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/askwright/issues). Download: [askwright 0.1.1](https://github.com/m4bwav/askwright/releases/tag/v0.1.1).
