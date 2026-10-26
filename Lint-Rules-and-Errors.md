@@ -88,6 +88,34 @@ What each rule looks for:
 | `media-missing`, `media-outside`, `media-type`, `alt` | error, warning | A file that cannot be found, one outside the set folder and media roots, an extension that names no video, audio or image type, and an image without `alt`. |
 | `superseded-by`, `withdrawn-reason` | error | A superseded question without a valid `superseded_by`; a withdrawn one without `reason`. |
 
+## Rules for study sets
+
+Added in 0.2.0. One study set broke them; `lint` printed:
+
+```text
+error study-kind [rank]: a study set asks choice (multiple choice) or text (written) questions
+error points [two]: points must be a number above 0
+error study-correct [two]: a multiple-choice question needs exactly one option with correct: true
+error study-why [two]: option b needs a why: why it is right, or the mistake it stands for
+error study-rubric [essay]: a written question needs a model_answer or a rubric for whoever grades it
+error figure [pic]: media: figure type must be graph, forces or shapes
+warning topic [two]: give every study question a topic; the review scores by topic
+warning study-few-options [two]: two options is a coin toss; add wrong answers that each stand for a real mistake
+warning study-few-options [coin]: two options is a coin toss; add wrong answers that each stand for a real mistake
+warning alt [pic]: media: the figure has no alt text; say what it shows
+warning study-longest-right [None]: the right answer is the longest option in 4 of 5 questions; students learn to pick the longest, so trim it or lengthen a wrong one
+```
+
+`study-longest-right` looks at the whole set: it warns when, over at least four multiple-choice questions with three or more options, the right answer is the longest in more than half. `figure` and its `alt` warning apply in any set; [Figures](Figures#when-a-spec-is-wrong) lists every figure message.
+
+A decision set with `correct`, `rubric` or `model_answer` in it gets a warning, since only a quiz uses them:
+
+```text
+study-fields [music]: correct, model_answer and rubric only work in a set with "mode": "study"
+```
+
+In a study set two rules are relaxed: `question-mark` only needs a `?` somewhere in the question, and `option-label` compares labels with their capitals. The `guess` rules, the question's `why`, the `look_for` requirement, `double-ask` and `position-label` do not apply.
+
 ## Errors from the commands
 
 A folder with no set, and a file that is not JSON:

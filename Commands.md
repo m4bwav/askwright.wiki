@@ -1,4 +1,4 @@
-`ask.py` has nine commands. Each prints one JSON object on standard output (shown indented on this wiki) and exits 0 when that object says `"ok": true`, 1 when it says `"ok": false`. Two things print plain text instead: `--version`, and a usage mistake, which argparse reports on standard error with exit code 2.
+`ask.py` has eleven commands. Each prints one JSON object on standard output (shown indented on this wiki) and exits 0 when that object says `"ok": true`, 1 when it says `"ok": false`. Two things print plain text instead: `--version`, and a usage mistake, which argparse reports on standard error with exit code 2.
 
 `<set>` is a folder holding `questions.json`, or the path of the file itself.
 
@@ -8,11 +8,13 @@ ask.py new <dir> --title T [--id ID]
 ask.py lint <set> [--no-probe]
 ask.py serve <set> [--detach] [--open] [--port N] [--force] [--no-probe]
 ask.py status <set> [--wait-done] [--timeout S] [--interval S]
-ask.py read <set> [--since REV] [--all]
+ask.py read <set> [--since REV] [--all] [--attempt N]
 ask.py close <set> <qid>... [--superseded-by QID | --withdrawn REASON]
 ask.py add <set> <file.json> [--replace] [--force] [--no-probe]
 ask.py inline <set>
 ask.py stop <set>
+ask.py grade <set> [--apply FILE] [--attempt N]
+ask.py figure <spec.json> <out.svg>
 ```
 
 ## Options
@@ -33,6 +35,8 @@ ask.py stop <set>
 | `--all` | read | Include questions with no answer. |
 | `--superseded-by QID` | close | Mark the questions superseded by QID instead of closed. |
 | `--withdrawn REASON` | close | Mark the questions withdrawn, with a reason. |
+| `--attempt N` | read, grade | Study sets: attempt N instead of the latest submitted one. |
+| `--apply FILE` | grade | Write the grades in FILE, `{"<qid>": {"points": n, "feedback": "..."}}`. |
 | `--replace` | add | Replace a question with the same id and raise its `rev`. |
 | `--version` | (any) | Print the version. |
 
@@ -217,6 +221,8 @@ $ echo $?
 0
 ```
 
+A study set adds a `study` block (the current attempt and each submitted one with its score), and a submit counts as done ([Study mode](Study-Mode#submitting)).
+
 ## read
 
 Every answered, unsure or note-only question, in the set's order, closed and superseded ones included (their `status` says so):
@@ -290,6 +296,8 @@ $ echo $?
 - `--all` adds the questions with no answer, with `"state": "unanswered"` and `null` for `q_rev`, `rev` and `updated`.
 
 A compare answer adds `side`, and attachments come back as absolute paths. [Question set format](Question-Set-Format#what-comes-back) shows one.
+
+On a study set `read` prints the attempts, the score with `by_topic`, and per question `status`, `picked` and `right` instead; `--attempt N` picks an earlier attempt ([Study mode](Study-Mode#reading-the-result)).
 
 ## close
 
@@ -405,7 +413,35 @@ $ echo $?
 0
 ```
 
-The other reasons are "no open unanswered questions", "a question has media or a one-pager; serve the page" and "inline handles choice, multi, confirm and scale questions with up to 4 options".
+The other reasons are "a study set is a quiz; serve the page so it can score and show the review", "no open unanswered questions", "a question has media or a one-pager; serve the page" and "inline handles choice, multi, confirm and scale questions with up to 4 options".
+
+## grade
+
+Study sets only. Without `--apply` it lists the written answers of the latest submitted attempt, `ungraded` and `graded`, each with its rubric and model answer; with `--apply FILE` it writes the grades and prints the new score. A file with one bad entry (points over the question's points, an id that is not a written question, a blank answer) saves nothing. Full output on [Study mode](Study-Mode#grading-written-answers). On a decision set:
+
+```console
+$ python ask.py grade ask/first
+{
+  "ok": false,
+  "error": "grade is for study sets (mode: study)"
+}
+$ echo $?
+1
+```
+
+## figure
+
+Draws a figure spec to an SVG file to look at before it goes in a set. The spec file holds the figure object, or a media item with a `figure` key. Every type and its fields are on [Figures](Figures).
+
+```console
+$ python ask.py figure graph.json graph.svg
+{
+  "ok": true,
+  "path": "/work/proj/graph.svg"
+}
+$ echo $?
+0
+```
 
 ## stop
 

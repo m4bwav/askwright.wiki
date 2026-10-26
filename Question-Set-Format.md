@@ -1,4 +1,4 @@
-A set is one folder with one `questions.json`. The agent writes that file; the server writes everything else in the folder. [schema.md](https://github.com/m4bwav/askwright/blob/main/skills/askwright/references/schema.md), which ships with the skill, lists every field in short. This page adds the rules `lint` and the server apply to each field, from the 0.1.1 source and the wiki's run.
+A set is one folder with one `questions.json`. The agent writes that file; the server writes everything else in the folder. [schema.md](https://github.com/m4bwav/askwright/blob/main/skills/askwright/references/schema.md), which ships with the skill, lists every field in short. This page adds the rules `lint` and the server apply to each field, from the 0.2.0 source and the wiki's run.
 
 ## The set
 
@@ -8,6 +8,7 @@ A set is one folder with one `questions.json`. The agent writes that file; the s
 | `id` | yes | Starts with a letter or digit, then letters, digits, `_`, `.` or `-`; 64 characters at most. |
 | `title` | yes | Not empty. Shown in the page's top bar. |
 | `context`, `asked_by` | no | Free text for the record. |
+| `mode` | no | `decide` (the default) or `study`, a quiz (see [Study sets](#study-sets)). Since 0.2.0. |
 | `media_roots` | no | Folders that may hold media, relative to the set folder or absolute. Each must exist. |
 | `questions` | yes | At least one with status `open`. |
 
@@ -70,6 +71,25 @@ A media item is `{"src", "type", "start", "label", "alt", "caption"}`; only `src
 | image | png, jpg, jpeg, gif, webp, svg, avif |
 
 A relative `src` is looked for in the set folder first, then in each media root in order. An absolute `src` is allowed when it resolves inside one of them. Anything else fails the lint as outside, and the server refuses it. A `.vtt` file with the same name beside a video is served with it as captions, without being named in the set. An image without `alt` is a warning. With `ffprobe` on the PATH, a video that is not H.264 with AAC or MP3 sound (or no sound) is a warning; `--no-probe` skips the check. The wiki's runs had no `ffprobe` and passed `--no-probe`, so the codec warning is described from the source.
+
+A media item can also be a drawn figure, `{"figure": {...}, "alt": "..."}`, with no `src` (since 0.2.0). Its types and fields are on [Figures](Figures).
+
+## Study sets
+
+With `"mode": "study"` (since 0.2.0) the set is a quiz ([Study mode](Study-Mode) shows one end to end). The rules above hold, with these differences:
+
+| Field | Where | Rule |
+|---|---|---|
+| `kind` | question | `choice` or `text` only. |
+| `topic` | question | The topic the review scores it under; missing is a warning. |
+| `correct` | option | `true` on exactly one option of a `choice` question. |
+| `why` | option | Required on every option: why it is right, or the mistake it stands for. |
+| `points` | question | A number above 0; default 1. |
+| `bonus` | question | `true` scores it apart from the main score and the topics. |
+| `shuffle` | question | `false` keeps the option order; otherwise every attempt shuffles it. |
+| `rubric`, `model_answer` | `text` question | For the grader; one of them is required. A rubric is a string or a list. |
+
+Not needed in a quiz: `guess`, the question's `why` and `look_for`. The question only has to contain a `?`, so it may quote its sentence after the ask, and option labels may differ only by capitals ("We" and "we"). A label like "Left" is allowed, since it can be the answer. A quiz may have 30 open questions before `too-many` warns, against 12 in a decision set.
 
 ## A compare question
 

@@ -46,6 +46,10 @@ Yes, by the source: each `serve` gets its own free port and writes its own `serv
 
 Use H.264 video with AAC sound. With `ffprobe` installed, `lint` warns about other codecs. For the page tests the repository uses an installed Chrome or Edge, because the Chromium that Playwright downloads does not play H.264 ([Development](Development)).
 
+## Can it quiz someone instead of asking for decisions?
+
+Yes, since 0.2.0: set `"mode": "study"`. The page grades the multiple-choice questions on submit, shows why each option is right or wrong, and scores each topic; written answers wait for `ask.py grade`. See [Study mode](Study-Mode).
+
 ## Does it work on macOS and Linux?
 
 CI runs the `ask.py` tests on Windows, macOS and Linux with Python 3.9 and 3.14. This wiki's examples were run on Linux and Windows; macOS was not run for it. Use `python3` there.

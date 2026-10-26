@@ -16,10 +16,14 @@ Always 127.0.0.1, never another interface. Port 0 (the default) lets the system 
 | `POST /api/answer` | saves one answer | the token and the Origin rule |
 | `POST /api/attachment` | saves one pasted or dropped image | the token and the Origin rule |
 | `POST /api/event` | appends a `visit`, `pause` or `done` mark | the token and the Origin rule |
+| `POST /api/submit` | study sets: scores the current attempt and returns the review | the token and the Origin rule |
+| `POST /api/retake` | study sets: starts a new attempt once the current one is submitted | the token and the Origin rule |
 
 The Host header must be `127.0.0.1:<port>` or `localhost:<port>`, which stops DNS-rebinding pages. The token is a fresh random string for each server, sent as `X-Ask-Token`; another web page cannot read it out of the served page. On a POST, an `Origin` header, when present, must be `http://127.0.0.1:<port>` or `http://localhost:<port>`; a request without one is accepted, since only the token proves it came from the page.
 
 The page is served with a Content Security Policy that allows nothing from the network (`default-src 'none'`, scripts, styles and media from the server itself only), `Referrer-Policy: no-referrer` and `Cache-Control: no-store`. Media is served with a sandboxing policy of its own and `nosniff`.
+
+In a study set, `/api/set` leaves out the answer key until the attempt is submitted: no `correct`, no option `why`, no `rubric` or `model_answer`, and the option ids are replaced by `o1`, `o2`, ... in the order shown, so the page source cannot give the answers away. [Study mode](Study-Mode#what-the-page-gets-before-submit) shows what the page gets. A drawn figure arrives as a `data:` URL, which the Content Security Policy allows for images.
 
 ## Media and Range requests
 
@@ -105,7 +109,7 @@ POST /api/attachment -> 413
 }
 ```
 
-Other refusals, from the source: 411 "Content-Length is required", 400 "bad JSON: ..." and "unknown question", 400 "unknown event type", and 404 "not found" for any other path.
+A study set answers 409 to an answer or a submit after the attempt is submitted, and to a retake before it ([Study mode](Study-Mode#submitting)). A decision set answers 400 "this set is not a study set" to both routes (from the source). Other refusals, from the source: 411 "Content-Length is required", 400 "bad JSON: ..." and "unknown question", 400 "unknown event type", and 404 "not found" for any other path.
 
 ## How answers are saved
 

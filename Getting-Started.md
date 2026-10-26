@@ -9,7 +9,7 @@ The repository's page tests run the page in an installed Chrome or Edge (CI uses
 | Route | Command | Run for this wiki |
 |---|---|---|
 | Claude Code plugin | `/plugin marketplace add m4bwav/askwright`, then `/plugin install askwright@askwright` | not tested |
-| Release zip | download `askwright-0.1.1.zip` from the [releases](https://github.com/m4bwav/askwright/releases) and unzip it | yes: the zip holds `skills/askwright`, `README.md`, `LICENSE` and `SECURITY.md` (45,676 bytes) |
+| Release zip | download `askwright-0.2.0.zip` from the [releases](https://github.com/m4bwav/askwright/releases) and unzip it | yes: the zip holds `skills/askwright`, `README.md`, `LICENSE` and `SECURITY.md` (61,076 bytes) |
 | Clone and link | `git clone https://github.com/m4bwav/askwright`, then link `skills/askwright` into the agent's skills folder | not tested |
 
 The link for the last route, on Windows (a junction needs no admin rights) and on macOS or Linux:
@@ -28,7 +28,7 @@ Agents that read Agent Skills from other folders (`~/.agents/skills`, `~/.copilo
 
 ```console
 $ python ask.py --version
-0.1.1
+0.2.0
 $ echo $?
 0
 ```

@@ -2,7 +2,7 @@
 
 | Path | What |
 |---|---|
-| `skills/askwright/` | The skill as it ships: `SKILL.md`, `references/schema.md` and `references/writing-questions.md`, `scripts/ask.py`, `scripts/page/`. |
+| `skills/askwright/` | The skill as it ships: `SKILL.md`, `references/schema.md`, `references/writing-questions.md` and `references/study-mode.md`, `scripts/ask.py`, `scripts/page/`. |
 | `tests/` | `check_skills.py` (structure, links, LF line endings, no keys or home paths), `test_ask.py` (lint rules, server contract, Range, traversal, tokens, status and read), `test_page.py` (the page in a browser with axe-core), fixtures and a vendored `axe.min.js`. |
 | `evals/` | The eval suite for the skill (`evals.json`, cases and graders, a fixture with a clip, a tone and an image). |
 | `scripts/budget.py` | The install size and description budget. |
@@ -19,7 +19,7 @@ python scripts/budget.py
 python tests/test_page.py
 ```
 
-On 2026-10-24, on Windows with Python 3.14, `check_skills.py` reported 0 problems and `test_ask.py` ran 48 tests, OK with 1 skipped. `test_page.py` needs `pip install playwright` and an installed Chrome or Edge, since Playwright's own Chromium does not play H.264. `ASKW_SET=<set folder> python tests/test_page.py GenericPageTests` runs the generic page checks against a real set, on a temporary copy.
+On 2026-10-25 (0.2.0), on Windows with Python 3.14, `check_skills.py` reported 0 problems and `test_ask.py` ran 67 tests, OK with 1 skipped. `test_page.py` needs `pip install playwright` and an installed Chrome or Edge, since Playwright's own Chromium does not play H.264. `ASKW_SET=<set folder> python tests/test_page.py GenericPageTests` runs the generic page checks against a real set, on a temporary copy.
 
 ## CI
 
@@ -46,4 +46,4 @@ The full list is in [AGENTS.md](https://github.com/m4bwav/askwright/blob/main/AG
 
 ## This wiki
 
-Every output on these pages was printed by [ai-docs/notes/2026-10-24-wiki-verify.py](https://github.com/m4bwav/askwright/blob/main/ai-docs/notes/2026-10-24-wiki-verify.py), run against the unpacked release zip; the saved output is beside it. [ai-docs/notes/2026-10-24-github-wiki.md](https://github.com/m4bwav/askwright/blob/main/ai-docs/notes/2026-10-24-github-wiki.md) says how to update the wiki at the next release.
+Every output on these pages was printed by [ai-docs/notes/2026-10-25-wiki-verify.py](https://github.com/m4bwav/askwright/blob/main/ai-docs/notes/2026-10-25-wiki-verify.py), run against the unpacked release zip; the saved output is beside it. [ai-docs/notes/2026-10-24-github-wiki.md](https://github.com/m4bwav/askwright/blob/main/ai-docs/notes/2026-10-24-github-wiki.md) says how to update the wiki at the next release. The figure pictures are SVG files in the wiki repository, copied from that program's run.

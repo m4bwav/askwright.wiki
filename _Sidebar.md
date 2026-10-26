@@ -7,6 +7,8 @@ Using it
 - [Question set format](Question-Set-Format)
 - [Lint rules and errors](Lint-Rules-and-Errors)
 - [Server and security](Server-and-Security)
+- [Study mode](Study-Mode)
+- [Figures](Figures)
 - [Recipes](Recipes)
 - [FAQ](FAQ)
 
