@@ -11,6 +11,7 @@ Using it
 - [Study mode](Study-Mode)
 - [Figures](Figures)
 - [Recipes](Recipes)
+- [Works with](Works-With)
 - [FAQ](FAQ)
 
 The releases

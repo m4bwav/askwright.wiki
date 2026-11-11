@@ -49,3 +49,7 @@ Every other page shows the JSON indented, with the scratch folder as `/work/proj
 - [Development](Development): tests, CI, evals and how a release is made.
 
 Elsewhere: the [README](https://github.com/m4bwav/askwright#readme), the [CHANGELOG](https://github.com/m4bwav/askwright/blob/main/CHANGELOG.md), the [releases](https://github.com/m4bwav/askwright/releases) and the [issues](https://github.com/m4bwav/askwright/issues). The current version is 0.2.0, released on 2026-10-25.
+
+## Works with
+
+Which other plugins pair with this one, and what each pair gives you: [Works with](Works-With).
