@@ -23,3 +23,7 @@ askwright is a page for questions. Any plugin that would otherwise stop and wait
 **Handoff.** [tokenwright](https://github.com/m4bwav/tokenwright)'s `tw.py` sizes askwright's skill and reference files. Because askwright loads in many sessions, every line it drops saves tokens across all of them.
 
 **Use both when** you change askwright's skill text and want to see whether it grew.
+
+## fractalwright
+
+[fractalwright](https://github.com/m4bwav/fractalwright): fractalwright puts candidate fractal renders on an askwright page so the pick is made side by side.
