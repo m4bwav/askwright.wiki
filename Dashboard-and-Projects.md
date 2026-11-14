@@ -41,6 +41,13 @@ All products running under the same user share it; `ASKWRIGHT_HOME` selects a di
 Missing or unreadable sets show an error on the dashboard. askwright does not scan your disk for question sets.
 Stop the independent dashboard with `ask.py dashboard --stop`; this leaves question pages running.
 
+## Unprocessed answers
+
+Since 0.31.0 the inbox has an Unprocessed tab (it was Unconsumed): every set holding answers no agent has recorded
+using with `ask.py consume`, including sets nobody has read, oldest first, with how many days each has waited. When
+one has waited more than a week, a warning sits at the top of the inbox; the same line starts `ask.py sweep` and the
+session-start hook. "Copy the sweep call" copies a prompt that asks an agent to run the sweep.
+
 ## Projects
 
 Every set belongs to a project (`ask.py new --project NAME`). A project record lives in `~/.askwright/projects/<slug>.json`

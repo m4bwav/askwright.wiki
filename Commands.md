@@ -479,6 +479,28 @@ $ echo $?
 0
 ```
 
+## sweep
+
+Since 0.31.0. Lists every registered set holding answers that no `ask.py consume` covers, read or not, oldest first,
+in piles: `used` (every answered question is closed), `check` (a project HANDOFF or log naming the set changed after
+the answer, or a newer answered set sits beside it), `todo` (no evidence), `fresh` (answered under a day ago, left
+alone) and `gone` (registry entries whose folder is gone). It is a dry run unless `--apply`.
+
+```
+python ask.py sweep
+{"ok": true, "warning": "askwright: 2 answer sets waited over 7 days unprocessed (oldest 10.0 days): ...",
+ "counts": {"used": 1, "check": 1, "todo": 1, "fresh": 1, "gone": 1}, "used": [...], "check": [...], ...}
+```
+
+- `--apply` marks the `used` pile consumed, with the evidence in the note, and moves dead registry entries to
+  `sessions-gone/` beside the registry (move one back to restore it).
+- `--prompts FILE` writes one section per project for the sets left, with the project's continue prompt when it has
+  one. It never starts sessions.
+- `--min-days N` (default 1) sets the age below which a set is `fresh`.
+
+A second run straight after `--apply` marks nothing. The agent's side (what counts as evidence, what is trivial) is in
+`references/sweep.md`. Since 0.31.0, `close` also records the use when it closes the last answered open question.
+
 ## Exit codes
 
 | Code | When |
