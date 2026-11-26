@@ -1,6 +1,6 @@
 askwright is a skill and a small command-line tool for the moments when an AI agent needs a person to decide things. The agent writes its questions as data (`questions.json`), `ask.py` checks them and serves them on 127.0.0.1 one question per screen, the person answers when they have a minute, and the agent reads the answers back from files in the same folder. Since 0.2.0 the same page can also run a quiz that grades itself and teaches from the mistakes ([Study mode](Study-Mode)), and questions can carry drawn graphs, force diagrams and shapes ([Figures](Figures)). It is not a survey tool, a hosted form service or a chat prompt: nothing leaves the machine, and a quick yes or no in chat needs no page.
 
-It needs Python 3.9 or later and nothing else. Install it as a Claude Code plugin:
+It needs Python 3.9 or later and nothing else. Install it in Claude Code:
 
 <!-- snippets: skip (Claude Code slash commands, not run for the wiki) -->
 ```sh
