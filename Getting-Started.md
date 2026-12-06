@@ -1,3 +1,12 @@
+New to this? Do these in order, skipping any you already have.
+
+1. Python 3.9 or later. Skip if `python --version` prints 3.9 or later; otherwise see [Install Python](Install-Python).
+2. Optional: ffmpeg, so `lint` can check that videos play in every browser ([Install ffmpeg](Install-Ffmpeg)).
+3. Optional: Tailscale, only to let other people answer from their own devices ([Install Tailscale](Install-Tailscale)).
+4. The plugin, as in [Installing](#installing) below.
+
+Stuck? See [Troubleshooting](Troubleshooting).
+
 ## What runs where
 
 askwright is one folder, `skills/askwright`: the skill (`SKILL.md` and two references), `scripts/ask.py`, and the page (`scripts/page/index.html`, `app.js`, `app.css`). `ask.py` uses the Python standard library only. CI runs its tests on Windows, macOS and Linux with Python 3.9 and 3.14; the examples on this wiki were run on Linux and Windows (see [Home](Home)). macOS was not run for the wiki, only in CI. Use `python` on Windows and `python3` on macOS and Linux.

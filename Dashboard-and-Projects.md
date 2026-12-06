@@ -1,5 +1,3 @@
-# Dashboard and projects
-
 Open a master page for every registered question set on this computer:
 
     python skills/askwright/scripts/ask.py dashboard --detach --open

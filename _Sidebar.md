@@ -1,8 +1,15 @@
 [Home](Home)
 
-Using it
+Setup
 
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Install ffmpeg](Install-Ffmpeg)
+- [Install Tailscale](Install-Tailscale)
+- [Troubleshooting](Troubleshooting)
+
+Using it
+
 - [Commands](Commands)
 - [Question set format](Question-Set-Format)
 - [Lint rules and errors](Lint-Rules-and-Errors)

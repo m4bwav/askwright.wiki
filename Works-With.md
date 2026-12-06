@@ -1,5 +1,3 @@
-# Works with
-
 askwright is a page for questions. Any plugin that would otherwise stop and wait for you can write a question set instead, carry on, and read the answers later. That makes it the most widely used partner in this family.
 
 ## grindwright
