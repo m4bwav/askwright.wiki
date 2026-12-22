@@ -1,1 +1,1 @@
-This wiki describes askwright 0.2.0 and was last updated on 2026-10-25. The skill is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/askwright/issues). Download: [askwright 0.2.0](https://github.com/m4bwav/askwright/releases/tag/v0.2.0).
+This wiki describes askwright 0.2.0 and was last updated on 2026-10-25. The skill is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/askwright/issues). Download: [askwright 0.2.0](https://github.com/m4bwav/askwright/releases/tag/v0.2.0). The [command list](Command-List) is from 0.67.1.

@@ -63,7 +63,7 @@ warning long-title [wordy]: the title is over 80 characters; it is a caption, ke
 warning long-text [wordy]: why is longer than 3 sentences; move detail to a one_pager
 ```
 
-Three more rules did not fire in that run; their messages are from the source. `media` (an error) is "media must be a list" or "media: every item needs a src". `question` (an error) is "every question must be an object". `codec` (a warning, only with `ffprobe` installed and without `--no-probe`) names the codecs found: "clip.mp4 is hevc/aac; H.264 with AAC plays in every browser" for an HEVC video.
+Three more rules did not fire in that run; their messages are from the source. `media` (an error) is "media must be a list" or "media: every item needs a src". `question` (an error) is "every question must be an object". `codec` (a warning, only with `ffprobe` installed and without `--no-probe`) names the codecs found: `clip.mp4 is hevc/aac; H.264 with AAC plays in every browser` for an HEVC video.
 
 What each rule looks for:
 

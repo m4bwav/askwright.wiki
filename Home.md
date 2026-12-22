@@ -38,6 +38,7 @@ Every other page shows the JSON indented, with the scratch folder as `/work/proj
 
 - [Getting started](Getting-Started): every way to install it, the first set from empty to answered, and removing it.
 - [Commands](Commands): each `ask.py` command, its options, its output and its exit code.
+- [Command list](Command-List): every command of `ask.py` 0.67.1 with its options, from the tool's own help.
 - [Question set format](Question-Set-Format): every field of `questions.json`, the seven kinds, guesses, and what `read` and `status` give back.
 - [Lint rules and errors](Lint-Rules-and-Errors): every rule `lint` applies, with its exact message, and the errors the commands print.
 - [Server and security](Server-and-Security): what the local server serves, the token, Host and Origin checks, media ranges, uploads and how `stop` finds its process.

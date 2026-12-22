@@ -11,6 +11,7 @@ Setup
 Using it
 
 - [Commands](Commands)
+- [Command list](Command-List)
 - [Question set format](Question-Set-Format)
 - [Lint rules and errors](Lint-Rules-and-Errors)
 - [Server and security](Server-and-Security)
